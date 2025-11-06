@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 Not Found</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('partials/navbar', { page: '' }) %>
+
+  <main class="container mx-auto px-4 py-10">
+    <div class="hero bg-base-200 rounded-2xl shadow">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl">
+          <h1 class="text-5xl font-bold text-success">404</h1>
+          <p class="py-6"><%= message || "I'm sorry, we're unable to find what you're looking for." %></p>
+          <a href="/" class="btn btn-success">Go Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "assgn2",
+  "version": "1.0.0",
+  "description": "WEB322 Assignment 2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --watch server.js",
+    "tw:build": "npx tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css",
+    "tw:watch": "npx tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css -w"
+  },
+  "keywords": ["web", "322", "assignment"],
+  "author": "Aleksandra Plavsic Tubic",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.14",
+    "@tailwindcss/typography": "^0.5.19",
+    "daisyui": "^4.12.0"
+  }
+}

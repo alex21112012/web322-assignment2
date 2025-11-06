@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('partials/navbar', { page: '/solutions/projects' }) %>
+
+  <main class="container mx-auto px-4 py-10">
+    
+    <div class="hero bg-base-200 rounded-2xl shadow mb-8">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl font-bold text-success">Projects</h1>
+          <p class="py-6">Explore climate projects across sectors.</p>
+          
+          <div class="flex justify-center gap-2">
+            <a href="/solutions/projects?sector=industry" class="btn btn-success btn-sm">Industry</a>
+            <a href="/solutions/projects?sector=transportation" class="btn btn-success btn-sm">Transportation</a>
+            <a href="/solutions/projects?sector=electricity" class="btn btn-success btn-sm">Electricity</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+    <div class="overflow-x-auto">
+      <table class="table w-full">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Sector</th>
+            <th>Summary</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.forEach(p => { %>
+            <tr>
+              <td><%= p.title %></td>
+              <td>
+                <a href="/solutions/projects?sector=<%= String(p.sector).toLowerCase() %>" class="btn btn-outline btn-success btn-sm">
+                  <%= p.sector %>
+                </a>
+              </td>
+              <td><%= p.summary_short %></td>
+              <td>
+                <a href="/solutions/projects/<%= p.id %>" class="btn btn-success btn-sm">Details</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

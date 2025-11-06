@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= project.title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  
+  <%- include('partials/navbar', { page: '' }) %>
+
+  <main class="container mx-auto px-4 py-10">
+    
+    <div class="hero bg-base-200 rounded-2xl shadow mb-8">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl font-bold text-success"><%= project.title %></h1>
+          <p class="py-6">Below, you will find detailed information about the project.</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="card bg-base-100 shadow-xl mb-10">
+      <figure>
+        <img src="<%= project.feature_img_url %>" alt="<%= project.title %> image">
+      </figure>
+      <div class="card-body">
+        <p><strong>Intro:</strong> <%= project.intro_short %></p>
+        <p><strong>Impact:</strong> <%= project.impact %></p>
+        <a href="<%= project.original_source_url %>" target="_blank" class="btn btn-success w-fit">
+          More Information
+        </a>
+      </div>
+    </div>
+
+    
+    <section class="text-center mb-10">
+      <h2 class="text-2xl font-semibold text-success mb-4">Inspiration</h2>
+      <blockquote id="quoteBox" class="italic"></blockquote>
+    </section>
+
+    
+    <div class="text-center">
+      <a href="#" onclick="history.back(); return false;" class="btn btn-outline btn-success">Back</a>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("https://dummyjson.com/quotes/random")
+        .then(r => r.json())
+        .then(d => {
+          const box = document.getElementById("quoteBox");
+          box.textContent = `"${d.quote}" — ${d.author}`;
+        })
+        .catch(() => {
+          document.getElementById("quoteBox").textContent = "Stay curious.";
+        });
+    });
+  </script>
+</body>
+</html>
+

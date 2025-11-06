@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Climate Solutions</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <%- include('partials/navbar', { page: '/' }) %>
+
+  <main class="container mx-auto px-4 py-10">
+    
+    <div class="hero bg-base-200 rounded-2xl shadow">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl font-bold text-success">More about Climate Projects</h1>
+          <p class="py-6">What can we do to help the planet.</p>
+          <a href="/solutions/projects" class="btn btn-success">View All Projects</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <section class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <% (featured || []).forEach(p => { %>
+        <div class="card bg-base-100 shadow-xl">
+          <figure class="max-h-72 overflow-hidden">
+            <img src="<%= p.feature_img_url %>" alt="<%= p.title %> image" class="w-full object-cover" />
+          </figure>
+          <div class="card-body">
+            <h2 class="card-title"><%= p.title %></h2>
+            <p><%= p.summary_short %></p>
+            <div class="card-actions justify-end">
+              <a href="/solutions/projects/<%= p.id %>" class="btn btn-success">Details</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+  </main>
+</body>
+</html>

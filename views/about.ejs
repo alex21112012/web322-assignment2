@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%- include('partials/navbar', { page: '/about' }) %>
+
+
+  
+  <main class="container mx-auto px-4 py-10">
+    
+    <div class="hero bg-base-200 rounded-2xl shadow mb-10">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl font-bold text-success">About</h1>
+          <p class="py-6">All about me</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <section class="grid gap-8 md:grid-cols-2">
+      
+      <div>
+        <img src="/images/p1.jpg" alt="About image" class="rounded-2xl shadow">
+      </div>
+
+     
+      <div class="prose">
+        <h2>Hello, I’m Aleksandra</h2>
+        <p>
+          I am currently studying CPA at Seneca College.  
+          Before starting this program I knew nothing about coding, I was working as a dentist.  
+          I enjoy learning new stuff and problem solving.  
+          My biggest fan is my 2 year old son.
+          In my free time, I like reading, exploring nature, and spending time with my family.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
